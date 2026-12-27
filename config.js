@@ -1,11 +1,6 @@
 // Impostazioni del sito. Incolla i due link fra le virgolette, poi salva.
 // Finché sono vuoti, il sito mostra i dati di esempio e il modulo simulato.
 window.CONFIG = {
-
-  // Link "CSV" del foglio pubblicato sul web (scheda "Pubblico")
-  FOGLIO_CSV: "",
-
-  // Link del Modulo Google da compilare
-  MODULO: ""
-
+  FOGLIO_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vT-eFTch9Uq7T7kohlNTzQiapiLiQEWy5OkXqq_GVXccjgTDWFzFK96LN4qQNJeyuEd3H6EBmdWXe-R/pub?gid=90618675&single=true&output=csv",
+  MODULO: "INCOLLA-QUI-IL-LINK-DEL-MODULO"
 };
