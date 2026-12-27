@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prototipo – Unità Pastorale S. Riccardo Pampuri e Serva di Dio Maddalena Carini</title>
+<style>
+  .slot{width:100%;border-radius:10px;display:block;margin:0 0 14px}
+  .slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .slot-grid img{width:100%;height:120px;object-fit:cover;border-radius:6px;display:block}
+  .stato{background:#fff8e1;border:1px solid #f0d98a;border-radius:8px;padding:10px 14px;margin-bottom:18px;font-family:-apple-system,Arial,sans-serif;font-size:14px}
+  :root{
+    --blu:#1f3a5f; --blu2:#2c5282; --oro:#c9a227; --crema:#faf7f0; --testo:#2a2a2a;
+    --grigio:#6b6b6b; --bordo:#e4ddcc; --verde:#2f855a; --viola:#673ab7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--testo);background:var(--crema);line-height:1.55}
+  a{color:var(--blu2)}
+  .sans{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+
+  /* Barra del prototipo */
+  .proto{position:sticky;top:0;z-index:50;background:#222;color:#fff;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:8px 16px}
+  .proto b{color:#ffd76a}
+  .proto .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .proto button{font:inherit;border:0;border-radius:18px;padding:6px 14px;cursor:pointer;background:#444;color:#fff}
+  .proto button.on{background:#ffd76a;color:#222;font-weight:600}
+
+  /* SITO */
+  header.sito{background:var(--blu);color:#fff;padding:22px 20px 0}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header.sito .wrap{padding:0}
+  .brand{display:flex;align-items:center;gap:16px}
+  .croce{width:52px;height:52px;border:2px solid var(--oro);border-radius:50%;display:grid;place-items:center;font-size:26px;color:var(--oro);flex:none}
+  .brand h1{margin:0;font-size:26px;font-weight:normal;letter-spacing:.3px}
+  .brand p{margin:2px 0 0;color:#d6e0ee;font-size:15px}
+  nav.menu{display:flex;gap:4px;flex-wrap:wrap;margin-top:18px}
+  nav.menu a{color:#fff;text-decoration:none;padding:10px 14px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;border-bottom:3px solid transparent;cursor:pointer}
+  nav.menu a.on,nav.menu a:hover{border-bottom-color:var(--oro)}
+  main.wrap{padding:28px 20px 50px}
+  h2{color:var(--blu);font-weight:normal;font-size:26px;margin:0 0 14px;border-bottom:1px solid var(--bordo);padding-bottom:6px}
+  h3{color:var(--blu);margin:0 0 6px}
+  .grid{display:grid;grid-template-columns:2fr 1fr;gap:28px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--bordo);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+  .hero{background:linear-gradient(135deg,#fff 0%,#f3ecd9 100%);border:1px solid var(--bordo);border-radius:12px;padding:24px;margin-bottom:26px}
+  .hero h2{border:0;margin-bottom:6px}
+  .tag{display:inline-block;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:12px;padding:2px 9px;border-radius:10px;background:#e8eef7;color:var(--blu2);margin-right:6px}
+  .tag.santuario{background:#f6ecd0;color:#8a6a00}
+  .meta{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;color:var(--grigio)}
+  .avviso{border-left:4px solid var(--oro)}
+  .nuovo{animation:lampeggia 2.5s ease 2;border-color:var(--verde)!important;box-shadow:0 0 0 3px #c6f0d6}
+  .nuovo::before{content:"✨ Appena pubblicato dal modulo";display:block;font-family:-apple-system,Arial,sans-serif;font-size:12px;color:var(--verde);font-weight:600;margin-bottom:4px}
+  @keyframes lampeggia{50%{background:#eafaf0}}
+  .avviso img{max-width:100%;border-radius:8px;margin-top:8px}
+  table.orari{width:100%;border-collapse:collapse;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;background:#fff}
+  table.orari th,table.orari td{padding:9px 10px;border-bottom:1px solid var(--bordo);text-align:left;vertical-align:top}
+  table.orari th{background:#f3ecd9;color:var(--blu);font-weight:600}
+  .filtri{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .filtri button{font-family:-apple-system,Arial,sans-serif;border:1px solid var(--bordo);background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer}
+  .filtri button.on{background:var(--blu);color:#fff;border-color:var(--blu)}
+  .evento{display:flex;gap:14px;align-items:flex-start}
+  .data{flex:none;width:58px;text-align:center;background:var(--blu);color:#fff;border-radius:8px;padding:6px 0;font-family:-apple-system,Arial,sans-serif}
+  .data b{display:block;font-size:22px;line-height:1}
+  .data span{font-size:12px;text-transform:uppercase}
+  footer{background:var(--blu);color:#d6e0ee;padding:24px 0;font-family:-apple-system,Arial,sans-serif;font-size:14px}
+  footer a{color:#fff}
+  .pagina{display:none}.pagina.on{display:block}
+  .foglio-testo{white-space:pre-line;font-size:16px}
+  .foglio-testo b{color:var(--blu)}
+  .pdf{display:inline-block;margin-top:10px;font-family:-apple-system,Arial,sans-serif;background:var(--blu);color:#fff;text-decoration:none;padding:8px 14px;border-radius:6px}
+  .motto{font-style:italic;font-size:20px;color:#8a6a00;text-align:center;margin:10px 0 0}
+
+  .album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+  .album{background:#fff;border:1px solid var(--bordo);border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .15s}
+  .album:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+  .album .cover{height:160px;background-size:cover;background-position:center}
+  .album .info{padding:12px 14px}
+  .foto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:14px}
+  .foto-grid img{width:100%;height:150px;object-fit:cover;border-radius:6px;cursor:zoom-in;display:block}
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:100;cursor:zoom-out}
+  .lightbox.on{display:flex}
+  .lightbox img{max-width:92vw;max-height:88vh;border-radius:6px}
+  .nota-privacy{background:#fff8e1;border:1px solid #f0d98a;border-radius:8px;padding:10px 14px;font-family:-apple-system,Arial,sans-serif;font-size:14px;margin-top:20px}
+
+  /* VOLONTARIO */
+  .vol{display:none;padding:26px 16px 60px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .vol.on{display:block}
+  .vol .wrap{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+  .spiega{max-width:400px}
+  .spiega h2{font-family:Georgia,serif}
+  .spiega ol{padding-left:20px}.spiega li{margin-bottom:10px}
+  .telefono{width:360px;max-width:100%;background:#111;border-radius:38px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .schermo{background:#f0ebf8;border-radius:28px;height:680px;overflow-y:auto;padding:14px}
+  .gf-testa{background:#fff;border-radius:8px;border-top:10px solid var(--viola);padding:16px;margin-bottom:10px}
+  .gf-testa h3{color:#202124;font-family:inherit;font-size:22px;font-weight:400;margin:0 0 6px}
+  .gf-testa p{margin:0;color:#5f6368;font-size:13px}
+  .gf-q{background:#fff;border-radius:8px;padding:14px 16px;margin-bottom:10px}
+  .gf-q label.t{display:block;color:#202124;font-size:15px;margin-bottom:10px}
+  .gf-q label.t i{color:#d93025;font-style:normal}
+  .gf-q input[type=text],.gf-q input[type=date],.gf-q input[type=time],.gf-q textarea,.gf-q select{width:100%;border:0;border-bottom:1px solid #ccc;font:inherit;font-size:15px;padding:6px 0;background:transparent;outline:none}
+  .gf-q textarea{min-height:70px;resize:vertical}
+  .gf-q input:focus,.gf-q textarea:focus{border-bottom:2px solid var(--viola)}
+  .radio{display:flex;flex-direction:column;gap:8px;font-size:15px}
+  .radio label{display:flex;gap:8px;align-items:center;cursor:pointer}
+  .radio input{accent-color:var(--viola);width:18px;height:18px}
+  .gf-invia{background:var(--viola);color:#fff;border:0;border-radius:4px;padding:10px 22px;font:inherit;font-weight:500;cursor:pointer}
+  .gf-ok{background:#fff;border-radius:8px;border-top:10px solid var(--viola);padding:20px}
+  .foto-btn{display:inline-block;border:1px solid #dadce0;border-radius:4px;padding:7px 12px;color:var(--viola);cursor:pointer;font-size:14px}
+  .hidden{display:none}
+
+  /* FOGLIO */
+  .foglio{display:none;padding:26px 16px 60px;font-family:Arial,sans-serif}
+  .foglio.on{display:block}
+  .sheet-wrap{background:#fff;border:1px solid #ccc;overflow-x:auto}
+  .sheet-top{background:#f8f9fa;border-bottom:1px solid #ccc;padding:8px 12px;display:flex;gap:10px;align-items:center;font-size:14px}
+  .sheet-top .logo{width:22px;height:28px;background:#0f9d58;border-radius:3px;display:inline-block}
+  table.sheet{border-collapse:collapse;font-size:13px;min-width:900px;width:100%}
+  table.sheet th{background:#f8f9fa;color:#555;font-weight:normal;border:1px solid #e0e0e0;padding:4px 8px}
+  table.sheet td{border:1px solid #e0e0e0;padding:4px 8px;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+  table.sheet tr.hl td{background:#e6f4ea}
+  table.sheet td.n{background:#f8f9fa;color:#555;text-align:center}
+  .sheet-tabs{display:flex;gap:2px;background:#f1f3f4;padding:4px 8px;border-top:1px solid #ccc}
+  .sheet-tabs span{padding:5px 14px;font-size:13px;cursor:pointer;border-radius:4px 4px 0 0}
+  .sheet-tabs span.on{background:#fff;color:#188038;font-weight:bold}
+
+  /* COME FUNZIONA */
+  .come{display:none;padding:30px 16px 60px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .come.on{display:block}
+  .flusso{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch;justify-content:center;margin:20px 0 30px}
+  .passo{background:#fff;border:1px solid var(--bordo);border-radius:12px;padding:18px;width:230px;text-align:center}
+  .passo .ico{font-size:40px}
+  .freccia{align-self:center;font-size:28px;color:var(--oro)}
+  .costi td{padding:6px 12px;border-bottom:1px solid var(--bordo)}
+</style>
+</head>
+<body>
+
+<div class="proto">
+  <div><b>PROTOTIPO</b> · <span id="proto-info">non è il sito ufficiale; dati di esempio dal foglio del 20 dicembre 2026</span> · <a style="color:#ffd76a" href="https://www.santuariosanriccardotrivolzio.it/">sito attuale del Santuario</a></div>
+  <div class="tabs">
+    <button data-vista="sito" class="on">🌐 Il sito</button>
+    <button data-vista="vol">📱 Il volontario aggiorna</button>
+    <button data-vista="foglio">📊 Il foglio Google</button>
+    <button data-vista="come">❓ Come funziona</button>
+  </div>
+</div>
+
+<!-- ======================= SITO ======================= -->
+<div id="v-sito" class="vista">
+<header class="sito">
+  <div class="wrap">
+    <div class="brand">
+      <div class="croce">✝</div>
+      <div>
+        <h1>Unità Pastorale "S. Riccardo Pampuri e Serva di Dio Maddalena Carini"</h1>
+        <p>Trivolzio · Bereguardo · Trovo · Santuario di San Riccardo Pampuri</p>
+      </div>
+    </div>
+    <nav class="menu" id="menu">
+      <a data-p="home" class="on">Home</a>
+      <a data-p="orari">Orari Messe</a>
+      <a data-p="foglio">Foglio settimanale</a>
+      <a data-p="avvisi">Avvisi</a>
+      <a data-p="eventi">Calendario</a>
+      <a data-p="gallerie">Gallerie</a>
+      <a data-p="santuario">Santuario San Riccardo</a>
+      <a data-p="parrocchie">Le parrocchie</a>
+      <a data-p="contatti">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stato hidden" id="stato"></div>
+
+  <!-- HOME -->
+  <section class="pagina on" id="p-home">
+    <div class="hero">
+      <span class="tag santuario">Natale 2026</span>
+      <h2>Buon Natale dalla nostra comunità!</h2>
+      <p>«Questo per voi il segno: troverete un bambino avvolto in fasce, adagiato in una mangiatoia» (Lc 2,12). <b>Buon Santo Natale di vera pace!</b><br><span class="meta">don Emanuele, don Luigi, don Giacomo, fra Anselmo</span></p>
+      <p class="sans" style="margin-bottom:0"><a href="#" data-goto="foglio">🎄 Tutte le celebrazioni del tempo di Natale →</a></p>
+    </div>
+    <div class="grid">
+      <div>
+        <h2>Ultimi avvisi</h2>
+        <div id="home-avvisi"></div>
+        <p><a href="#" data-goto="avvisi">Tutti gli avvisi →</a></p>
+      </div>
+      <div>
+        <h2>Messe di oggi</h2>
+        <p class="meta">Orario abituale: nelle feste può cambiare, vedi il foglio settimanale.</p>
+        <div class="card" id="home-oggi"></div>
+        <h2>Prossimi eventi</h2>
+        <div id="home-eventi"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORARI -->
+  <section class="pagina" id="p-orari">
+    <h2>Orari delle Sante Messe</h2>
+    <p class="meta">Orario abituale di tutte le chiese dell'Unità Pastorale, ricavato dal foglio settimanale (gli orari feriali sono da verificare). Le variazioni arrivano dal modulo "Cambio orario" e compaiono in giallo.</p>
+    <p class="sans" style="font-size:14px">Confessioni: Trivolzio II sabato del mese, Bereguardo III sabato, Trovo IV sabato, dalle 11.00 alle 12.00.</p>
+    <div class="filtri" id="filtri-orari"></div>
+    <table class="orari"><thead><tr><th>Giorno</th><th>Ora</th><th>Chiesa</th><th>Note</th></tr></thead><tbody id="tab-orari"></tbody></table>
+  </section>
+
+  <!-- FOGLIO SETTIMANALE -->
+  <section class="pagina" id="p-foglio">
+    <h2>Foglio settimanale</h2>
+    <p class="meta">Chi prepara il foglietto lo incolla nel modulo così com'è: il sito lo pubblica in un solo invio.</p>
+    <div id="foglio-contenuto"></div>
+  </section>
+
+  <!-- AVVISI -->
+  <section class="pagina" id="p-avvisi">
+    <h2>Avvisi</h2>
+    <div class="filtri" id="filtri-avvisi"></div>
+    <div id="lista-avvisi"></div>
+  </section>
+
+  <!-- EVENTI -->
+  <section class="pagina" id="p-eventi">
+    <h2>Calendario</h2>
+    <div id="lista-eventi"></div>
+  </section>
+
+  <!-- GALLERIE -->
+  <section class="pagina" id="p-gallerie">
+    <div id="gal-lista">
+      <h2>Gallerie fotografiche</h2>
+      <p class="meta">Album di esempio con immagini segnaposto. Nel sito definitivo le foto arriveranno dal modulo o da una cartella condivisa.</p>
+      <div class="album-grid" id="album-grid"></div>
+      <div class="nota-privacy">🔒 Le foto di minori si pubblicano solo con la liberatoria dei genitori. Un referente controlla le foto prima che compaiano sul sito.</div>
+    </div>
+    <div id="gal-album" class="hidden">
+      <p class="sans"><a href="#" id="gal-indietro">← Tutte le gallerie</a></p>
+      <div id="gal-contenuto"></div>
+    </div>
+  </section>
+
+  <!-- SANTUARIO -->
+  <section class="pagina" id="p-santuario">
+    <h2>Santuario di San Riccardo Pampuri</h2>
+    <p class="meta">Nel progetto, il Santuario è una sezione del portale e mantiene il suo indirizzo storico <b>santuariosanriccardotrivolzio.it</b></p>
+    <div class="grid">
+      <div>
+        <img class="slot" src="immagini/santuario.jpg" alt="Il Santuario di San Riccardo Pampuri a Trivolzio" onerror="this.remove()">
+        <div class="card">
+          <h3>San Riccardo Pampuri (1897–1930)</h3>
+          <img class="slot" src="immagini/san-riccardo.jpg" alt="San Riccardo Pampuri" onerror="this.remove()">
+          <p>Erminio Filippo Pampuri nasce a Trivolzio il 2 agosto 1897, decimo di undici figli. Rimasto presto senza la mamma, cresce con gli zii a Torrino. Durante la Grande Guerra presta servizio nella sanità militare e nel 1921 si laurea in medicina a Pavia a pieni voti.</p>
+          <p>Diventa medico condotto a Morimondo, dove anima anche il circolo dei giovani di Azione Cattolica. Nel 1927 entra a Milano nell'Ordine Ospedaliero di San Giovanni di Dio, i Fatebenefratelli, e a Brescia dirige il gabinetto dentistico dell'ospedale. Muore a Milano il 1° maggio 1930, a 33 anni.</p>
+          <p>Giovanni Paolo II lo proclama beato il 4 ottobre 1981 e santo il 1° novembre 1989. La sua festa si celebra a Trivolzio il 1° maggio.</p>
+          <p class="motto">«Fare tutto, anche le cose minime, con amore grande»</p>
+          <p class="sans"><a href="https://www.santuariosanriccardotrivolzio.it/erminio-filippo-pampuri">La biografia completa sul sito del Santuario →</a></p>
+        </div>
+        <div class="card">
+          <h3>Il Santuario e il museo</h3>
+          <p>La chiesa risale al 1620 circa e sostituì un edificio più antico ormai in rovina. Il campanile quattrocentesco, con la guglia a cono, è il simbolo del paese. Dal 1951 la chiesa custodisce le reliquie di San Riccardo, esposte dal 1997 in una teca di vetro nella cappella a lui dedicata.</p>
+          <p>Accanto alla casa parrocchiale, in una sala sotto il chiostro, un piccolo museo raccoglie oggetti e ricordi del santo.</p>
+          <div class="slot-grid"><img src="immagini/museo-1.jpg" alt="Museo San Riccardo Pampuri" onerror="this.remove()"><img src="immagini/museo-2.jpg" alt="Museo San Riccardo Pampuri" onerror="this.remove()"><img src="immagini/museo-3.jpg" alt="Museo San Riccardo Pampuri" onerror="this.remove()"><img src="immagini/museo-4.jpg" alt="Museo San Riccardo Pampuri" onerror="this.remove()"><img src="immagini/museo-5.jpg" alt="Museo San Riccardo Pampuri" onerror="this.remove()"><img src="immagini/museo-6.jpg" alt="Museo San Riccardo Pampuri" onerror="this.remove()"></div>
+          <p class="sans"><a href="https://www.santuariosanriccardotrivolzio.it/il-santuario">Storia e fotografie sul sito del Santuario →</a></p>
+        </div>
+        <div class="card">
+          <h3>Testimonianze</h3>
+          <p>Il racconto di don Angelo Beretta, parroco di Trivolzio per 25 anni, e i video dedicati a San Riccardo.</p>
+          <p class="sans"><a href="https://www.santuariosanriccardotrivolzio.it/testimonianze">Leggi e guarda sul sito del Santuario →</a></p>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Affida un'intenzione</h3>
+          <p>Le intenzioni vengono ricordate nella Messa domenicale delle ore 16.30 a Trivolzio, seguita dall'Adorazione Eucaristica.</p>
+          <p><a href="https://www.santuariosanriccardotrivolzio.it/" class="sans">✍️ Scrivi la tua intenzione sul sito del Santuario</a></p>
+        </div>
+        <div class="card">
+          <h3>Come arrivare</h3>
+          <p>Autostrada A7 Milano–Genova, uscita Bereguardo, poi indicazioni per Trivolzio. I gruppi di pellegrini sono invitati a prenotare in parrocchia: 0382 928360.</p>
+        </div>
+        <div class="card">
+          <h3>Materiali</h3>
+          <p class="sans">📄 <a href="https://irp.cdn-website.com/6ef55efc/files/uploaded/Preghiera_a_San_Riccardo-0b5d2bac.pdf">Preghiera a San Riccardo (PDF)</a><br>💛 <a href="https://www.santuariosanriccardotrivolzio.it/contatti">Sostieni il Santuario</a></p>
+        </div>
+        <div class="card"><h3>Avvisi del Santuario</h3><div id="santuario-avvisi"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARROCCHIE -->
+  <section class="pagina" id="p-parrocchie">
+    <h2>Le parrocchie dell'Unità Pastorale</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="card"><h3>Trivolzio</h3><p>Parrocchia dei Santi Cornelio e Cipriano martiri<br>Piazza Santuario</p><p class="meta">Sede del Santuario di San Riccardo Pampuri e della RSA "San Riccardo Pampuri"</p></div>
+      <div class="card"><h3>Bereguardo</h3><p>Parrocchia di Bereguardo e Zelata<br>Oratorio Piergiorgio Frassati</p><p class="meta">Chiese anche a San Zeno, Zelata e Torrino · RSA Cà Visconti</p></div>
+      <div class="card"><h3>Trovo</h3><p>Chiesa di San Biagio</p><p class="meta">Celebrazioni anche a Papiago e Cascina Moriano</p></div>
+    </div>
+    <div class="card"><h3>I nostri sacerdoti</h3><p>don Emanuele (parroco) · don Luigi Viola · don Giacomo Ravizza · fra Anselmo</p></div>
+    <div class="card"><h3>Gruppi e attività</h3><p>Catechismo (gruppi San Francesco, San Domenico Savio, San Carlo Acutis, Santa Madre Teresa), oratori di Trivolzio e Bereguardo, chierichetti, Caritas, adolescenti e giovani… ogni gruppo può avere la sua scheda, con referente e orari.</p></div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section class="pagina" id="p-contatti">
+    <h2>Contatti</h2>
+    <div class="card">
+      <h3>Segreteria parrocchiale di Trivolzio</h3>
+      <p class="sans">Piazza Santuario, Trivolzio (PV)<br>📞 0382 928360 · ✉️ parrocchiatrivolzio@gmail.com<br>Lunedì 9.30–11.30 · Mercoledì e Venerdì 9.30–11.30 e 15.30–18.00</p>
+      <p class="meta">Per contattare il parroco e i sacerdoti, informazioni, intenzioni per le S. Messe, Sacramenti, documenti e certificati, gruppi e pellegrinaggi.</p>
+    </div>
+    <div class="card">
+      <h3>Parrocchia di Bereguardo</h3>
+      <p class="sans">📞 0382 928032 · ✉️ bereguardo.zelata@parrocchie.diocesi.pavia.it</p>
+    </div>
+    <div class="card">
+      <h3>Seguici</h3>
+      <p class="sans">📱 Canale WhatsApp "Bollettino Unità Pastorale S. Riccardo Pampuri"<br>👍 Facebook: Parrocchia e oratorio di Bereguardo</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Unità Pastorale "S. Riccardo Pampuri e Serva di Dio Maddalena Carini" — Trivolzio · Bereguardo · Trovo — Diocesi di Pavia<br><span style="opacity:.7">Prototipo dimostrativo</span></div></footer>
+</div>
+
+<!-- ======================= VOLONTARIO ======================= -->
+<div id="v-vol" class="vista vol">
+  <div class="wrap">
+    <div class="spiega">
+      <h2>Così si pubblica un avviso</h2>
+      <p>Il volontario apre il link del modulo sul telefono (si può salvare come icona nella schermata Home, come un'app).</p>
+      <ol>
+        <li>Sceglie cosa pubblicare: <b>avviso</b>, <b>evento</b>, <b>cambio orario</b>, <b>galleria foto</b> o l'intero <b>foglio settimanale</b>.</li>
+        <li>Sceglie la parrocchia, scrive titolo e testo, se vuole aggiunge una foto.</li>
+        <li>Preme <b>Invia</b>. Fine: appena un referente approva, compare sul sito.</li>
+      </ol>
+      <p><b>Provate voi!</b> Compilate il modulo qui a fianco e poi tornate su <a href="#" data-vista-link="sito">🌐 Il sito</a>: troverete il vostro avviso evidenziato in verde.</p>
+      <p class="meta" style="font-size:13px;color:#777">Nel prototipo i dati restano solo su questo computer. Nel sito vero il modulo sarà un Modulo Google della parrocchia.</p>
+      <p><button id="reset" class="foto-btn" style="background:#fff">↺ Cancella le prove</button></p>
+    </div>
+
+    <div class="telefono">
+      <div class="schermo">
+        <form id="modulo">
+          <div class="gf-testa">
+            <h3>Pubblica sul sito</h3>
+            <p>Unità Pastorale S. Riccardo Pampuri e Serva di Dio Maddalena Carini</p>
+            <p style="color:#d93025;margin-top:8px">* Obbligatoria</p>
+          </div>
+          <div class="gf-q">
+            <label class="t">Cosa vuoi pubblicare? <i>*</i></label>
+            <div class="radio">
+              <label><input type="radio" name="tipo" value="Avviso" checked> 📢 Avviso</label>
+              <label><input type="radio" name="tipo" value="Evento"> 📅 Evento</label>
+              <label><input type="radio" name="tipo" value="Orario"> ⛪ Cambio orario Messa</label>
+              <label><input type="radio" name="tipo" value="Galleria"> 🖼️ Galleria foto</label>
+              <label><input type="radio" name="tipo" value="Foglio"> 📰 Foglio settimanale (incolla tutto il testo)</label>
+            </div>
+          </div>
+          <div class="gf-q">
+            <label class="t">Per quale comunità? <i>*</i></label>
+            <select name="luogo" required>
+              <option>Tutta l'Unità Pastorale</option>
+              <option>Trivolzio</option><option>Bereguardo</option><option>Trovo</option>
+              <option>Frazioni</option><option>Santuario San Riccardo</option>
+            </select>
+          </div>
+          <div class="gf-q">
+            <label class="t">Titolo <i>*</i></label>
+            <input type="text" name="titolo" required placeholder="La tua risposta">
+          </div>
+          <div class="gf-q" id="q-data">
+            <label class="t">Data <span id="data-hint">(per eventi e cambi orario)</span></label>
+            <input type="date" name="data">
+            <input type="time" name="ora" style="margin-top:8px">
+          </div>
+          <div class="gf-q">
+            <label class="t">Testo</label>
+            <textarea name="testo" placeholder="La tua risposta"></textarea>
+          </div>
+          <div class="gf-q">
+            <label class="t">Foto <span style="color:#5f6368;font-size:13px">(una per gli avvisi, più di una per le gallerie)</span></label>
+            <label class="foto-btn">📷 Aggiungi file<input type="file" name="foto" accept="image/*,application/pdf" multiple class="hidden"></label>
+            <span id="foto-nome" style="font-size:13px;color:#5f6368;margin-left:8px"></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px">
+            <button class="gf-invia" type="submit">Invia</button>
+            <span style="font-size:12px;color:#5f6368">Moduli Google (simulazione)</span>
+          </div>
+        </form>
+        <div class="gf-ok hidden" id="ok">
+          <h3 style="font-weight:400;font-size:22px;margin:0 0 10px">Pubblica sul sito</h3>
+          <p>✅ La tua risposta è stata registrata. Grazie!</p>
+          <p style="font-size:14px;color:#5f6368">Il contenuto è già visibile sul sito.</p>
+          <p><a href="#" data-vista-link="sito">Vai al sito →</a> &nbsp; <a href="#" id="altra">Invia un'altra risposta</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= FOGLIO ======================= -->
+<div id="v-foglio" class="vista foglio">
+  <div style="max-width:1200px;margin:0 auto">
+    <h2 style="font-family:Georgia,serif">Il "magazzino" dei contenuti: un foglio Google</h2>
+    <p style="max-width:760px">Ogni risposta al modulo diventa una riga di questo foglio, e il sito legge da qui. Chi gestisce il sito può correggere un errore o togliere un avviso scaduto semplicemente modificando o cancellando la riga, come in Excel.</p>
+    <div class="sheet-wrap">
+      <div class="sheet-top"><span class="logo"></span><b>Contenuti sito parrocchia</b><span style="color:#777">· Fogli Google</span></div>
+      <table class="sheet"><thead id="sheet-head"></thead><tbody id="sheet-body"></tbody></table>
+      <div class="sheet-tabs" id="sheet-tabs"><span class="on" data-s="contenuti">Avvisi ed eventi</span><span data-s="orari">Orari Messe</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= COME FUNZIONA ======================= -->
+<div id="v-come" class="vista come">
+  <div style="max-width:1000px;margin:0 auto">
+    <h2 style="font-family:Georgia,serif">Come funziona, in parole semplici</h2>
+    <div class="flusso">
+      <div class="passo"><div class="ico">📱</div><h3>1. Il volontario</h3><p>compila un modulo dal telefono, come un messaggio.</p></div>
+      <div class="freccia">➜</div>
+      <div class="passo"><div class="ico">📊</div><h3>2. Il foglio Google</h3><p>raccoglie tutto in automatico, in ordine.</p></div>
+      <div class="freccia">➜</div>
+      <div class="passo"><div class="ico">🌐</div><h3>3. Il sito</h3><p>mostra subito avvisi, eventi e orari aggiornati.</p></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="card">
+        <h3>Perché è comodo</h3>
+        <ul>
+          <li>Nessun programma o password del sito da imparare</li>
+          <li>Più volontari, uno per paese, ognuno dal proprio telefono</li>
+          <li>Un unico portale per tutte le parrocchie, con il Santuario che mantiene il suo indirizzo dedicato</li>
+          <li>Tutto resta della parrocchia: account, dati e sito</li>
+          <li>Gli eventi passati spariscono da soli dalla home</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Quanto costa</h3>
+        <table class="costi">
+          <tr><td>Moduli, Fogli, Calendario Google</td><td><b>gratis</b></td></tr>
+          <tr><td>Pubblicazione del sito</td><td><b>gratis</b></td></tr>
+          <tr><td>Indirizzo del sito (dominio)</td><td><b>10-15 € / anno</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script src="config.js"></script>
+<script>
+const MESI=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+const GIORNI=["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
+const LS="proto-parrocchia-v1";
+
+// --- Dati di esempio (nel sito vero arrivano dal foglio Google) ---
+const ORARI=[
+  {g:"Sabato",ora:"16.00",luogo:"Frazioni",chiesa:"Papiago",note:"prefestiva · I, II e IV sabato del mese"},
+  {g:"Sabato",ora:"16.00",luogo:"Frazioni",chiesa:"Cascina Moriano",note:"prefestiva · III sabato del mese"},
+  {g:"Sabato",ora:"17.00",luogo:"Bereguardo",chiesa:"Chiesa parrocchiale",note:"prefestiva"},
+  {g:"Sabato",ora:"18.00",luogo:"Trivolzio",chiesa:"Santuario S. Riccardo",note:"prefestiva"},
+  {g:"Domenica",ora:"08.30",luogo:"Frazioni",chiesa:"San Zeno (Bereguardo)",note:""},
+  {g:"Domenica",ora:"08.30",luogo:"Trivolzio",chiesa:"Santuario S. Riccardo",note:""},
+  {g:"Domenica",ora:"09.15",luogo:"Frazioni",chiesa:"Zelata",note:""},
+  {g:"Domenica",ora:"10.00",luogo:"Trovo",chiesa:"San Biagio",note:""},
+  {g:"Domenica",ora:"10.15",luogo:"Bereguardo",chiesa:"Chiesa parrocchiale",note:""},
+  {g:"Domenica",ora:"11.15",luogo:"Trivolzio",chiesa:"Santuario S. Riccardo",note:""},
+  {g:"Domenica",ora:"16.30",luogo:"Trivolzio",chiesa:"Santuario S. Riccardo",note:"segue Adorazione Eucaristica"},
+  {g:"Domenica",ora:"17.30",luogo:"Frazioni",chiesa:"Torrino",note:""},
+  {g:"Lunedì–Venerdì",ora:"08.30",luogo:"Trivolzio",chiesa:"Santuario S. Riccardo",note:"preceduta dal Rosario"},
+  {g:"Lunedì–Mercoledì",ora:"17.00",luogo:"Trivolzio",chiesa:"RSA San Riccardo Pampuri",note:""},
+  {g:"Lunedì",ora:"08.30",luogo:"Bereguardo",chiesa:"Chiesa parrocchiale",note:""},
+  {g:"Mercoledì",ora:"16.00",luogo:"Bereguardo",chiesa:"Chiesa parrocchiale",note:""},
+  {g:"Mercoledì",ora:"16.00",luogo:"Trovo",chiesa:"San Biagio",note:""}
+];
+let BASE=[
+  {id:1,tipo:"Avviso",luogo:"Tutta l'Unità Pastorale",titolo:"Oratori chiusi a Natale",data:"2026-12-20",testo:"Il giorno di Natale gli oratori di Trivolzio e Bereguardo rimarranno chiusi. Il giorno di Santo Stefano apre solo Bereguardo.",inserito:"20/12/2026 10:12",autore:"segreteria"},
+  {id:2,tipo:"Avviso",luogo:"Tutta l'Unità Pastorale",titolo:"Adorazioni Eucaristiche sospese",data:"2026-12-20",testo:"Sono sospese le Adorazioni Eucaristiche in tutte le parrocchie. Riprenderemo da domenica 27 dicembre a Trivolzio dopo la S. Messa delle ore 16.30.",inserito:"20/12/2026 10:15",autore:"segreteria"},
+  {id:3,tipo:"Avviso",luogo:"Bereguardo",titolo:"Raccolta Caritas: prodotti da forno",data:"2026-12-20",testo:"La raccolta di questa settimana, come da locandina, prevede prodotti da forno: biscotti, fette biscottate, ecc.",inserito:"20/12/2026 09:05",autore:"caritas"},
+  {id:4,tipo:"Avviso",luogo:"Bereguardo",titolo:"Comunione agli ammalati",data:"2026-12-19",testo:"Nel mese di dicembre verrà distribuita a Bereguardo e Zelata lunedì 21.",inserito:"19/12/2026 18:40",autore:"segreteria"},
+  {id:5,tipo:"Avviso",luogo:"Tutta l'Unità Pastorale",titolo:"Catechismo: si riprende il 17 gennaio",data:"2026-12-18",testo:"Gli incontri di catechismo per l'Unità Pastorale riprenderanno domenica 17 gennaio.",inserito:"18/12/2026 21:00",autore:"catechiste"},
+  {id:6,tipo:"Evento",luogo:"Trivolzio",titolo:"Incontro chierichetti di tutta l'Unità Pastorale",data:"2026-12-22",ora:"18:00",testo:"In chiesa parrocchiale a Trivolzio, seguirà una pizza tutti insieme (per la pizza portate € 5,00).",inserito:"15/12/2026 21:30",autore:"segreteria"},
+  {id:7,tipo:"Evento",luogo:"Trivolzio",titolo:"Riprende l'Adorazione Eucaristica",data:"2026-12-27",ora:"",testo:"Dopo la S. Messa delle 16.30.",inserito:"20/12/2026 12:00",autore:"segreteria"},
+  {id:8,tipo:"Evento",luogo:"Bereguardo",titolo:"Riunione per organizzare la sagra di Sant'Antonio Abate",data:"2026-12-29",ora:"21:00",testo:"Presso l'oratorio Piergiorgio Frassati. Siamo tutti invitati a partecipare!",inserito:"20/12/2026 17:22",autore:"oratorio"},
+  {id:9,tipo:"Evento",luogo:"Tutta l'Unità Pastorale",titolo:"Ripresa del catechismo",data:"2027-01-17",ora:"",testo:"Riprendono gli incontri di catechismo in tutta l'Unità Pastorale.",inserito:"20/12/2026 20:10",autore:"catechiste"}
+];
+let FOGLIO_BASE={id:0,tipo:"Foglio",luogo:"Tutta l'Unità Pastorale",titolo:"20 dicembre 2026 – IV Domenica di Avvento",data:"2026-12-20",inserito:"19/12/2026 22:00",autore:"segreteria",pdf:true,
+testo:`Letture del giorno: 2Sam 7,1-5.8b-12.14a.16; Sal 88; Rm 16,25-27; Lc 1,26-38
+
+CELEBRAZIONI DEL TEMPO DI NATALE
+
+RSA: Bereguardo Cà Visconti – martedì 22 ore 16.00 · Trivolzio S. Riccardo P. – venerdì 25 ore 10.45
+
+Giovedì 24 – Vigilia di Natale
+16.00 Bereguardo – Messa di Natale per ragazzi e famiglie
+17.30 Trivolzio – Messa di Natale per ragazzi e famiglie
+17.30 Zelata – Messa della vigilia di Natale
+21.00 C.na Moriano – Messa nella notte di Natale
+21.00 Papiago – Messa nella notte di Natale
+21.15 Trovo – Messa nella notte di Natale
+21.30 Bereguardo – Messa nella notte di Natale
+23.00 Trivolzio – Messa nella notte di Natale
+
+Venerdì 25 – Natale del Signore
+08.30 San Zeno · 08.30 Trivolzio · 09.15 Zelata · 10.00 Trovo · 10.15 Bereguardo · 11.15 Trivolzio · 16.30 Trivolzio (sospesa l'Adorazione Eucaristica)
+
+Sabato 26 – Santo Stefano
+08.30 Trivolzio · 10.00 Trovo · 10.15 Bereguardo · 11.15 Trivolzio · 17.00 Bereguardo (prefestiva) · 17.30 Torrino (festa del patrono S. Stefano) · 18.00 Trivolzio (prefestiva)
+Sospese: 08.30 San Zeno, 09.15 Zelata, 16.30 Trivolzio
+
+Domenica 27 dicembre – orario festivo
+Bereguardo: 08.30 S. Zeno – 10.15 in parrocchia · Zelata: 09.15 · Trivolzio: 08.30 – 11.15 – 16.30 con Adorazione Eucaristica · Trovo: 10.00
+
+Giovedì 31 dicembre – orario prefestivo
+Bereguardo: 17.00 · Trivolzio: 18.00
+
+CONFESSIONI PER IL NATALE
+Bereguardo: sabato 19 dalle 10 alle 12 · mercoledì 23 dopo la S. Messa fino alle 18 · giovedì 24 dalle 10 alle 12
+Trivolzio: sabato 19 dalle 10 alle 12 · martedì 22 dalle 10 alle 12 e dalle 15.30 alle 17.30 · mercoledì 23 dalle 15.30 alle 17.30 · giovedì 24 dalle 10 alle 12
+Trovo: mercoledì 23 dalle 15 alle 15.45 · giovedì 24 dalle 11 alle 12
+Zelata: domenica 20 dopo la S. Messa fino alle 11
+
+Nei giorni feriali, prima delle messe, recita del santo rosario. Novena di Natale nelle messe.`};
+
+// Segnaposto grafici al posto delle foto vere
+function seg(col1,col2,ico,txt){
+  const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${col1}'/><stop offset='1' stop-color='${col2}'/></linearGradient></defs><rect width='600' height='400' fill='url(#g)'/><text x='300' y='200' font-size='110' text-anchor='middle'>${ico}</text><text x='300' y='300' font-size='28' fill='white' text-anchor='middle' font-family='Arial'>${txt}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+const ALBUM=[
+  {id:"a1",titolo:"Festa di San Giovanni Bosco",luogo:"Bereguardo",data:"2026-01-31",testo:"Messa, pranzo in oratorio e giochi per tutti.",
+   fotos:[seg("#f6a04d","#e4572e","⛪","La Messa"),seg("#4facfe","#00c6fb","⚽","Torneo in oratorio"),seg("#43e97b","#38a169","🍝","Pranzo insieme"),seg("#fa709a","#fee140","🎈","I più piccoli"),seg("#a18cd1","#fbc2eb","🎶","Il coro dei ragazzi"),seg("#f093fb","#f5576c","🎉","Premiazioni")]},
+  {id:"a2",titolo:"Ritiro adolescenti e giovani",luogo:"Tutta l'Unità Pastorale",data:"2026-10-18",testo:"Due giorni di condivisione, preghiera e passeggiate.",
+   fotos:[seg("#667eea","#764ba2","⛰️","In cammino"),seg("#30cfd0","#330867","🔥","Serata attorno al fuoco"),seg("#5ee7df","#b490ca","🙏","Momento di preghiera"),seg("#f6d365","#fda085","🎸","Canti"),seg("#84fab0","#8fd3f4","🤝","Lavori di gruppo")]},
+  {id:"a3",titolo:"Festa di San Riccardo Pampuri",luogo:"Santuario San Riccardo",data:"2026-05-01",testo:"La festa del nostro santo con i pellegrini arrivati da tutta Italia.",
+   fotos:[seg("#c9a227","#8a6a00","✝️","La processione"),seg("#1f3a5f","#2c5282","🕯️","La veglia"),seg("#e0c3fc","#8ec5fc","💐","I fiori al santuario"),seg("#fbc2eb","#a6c1ee","👨‍👩‍👧","I pellegrini")]}
+];
+
+function carica(){try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]}}
+function salva(a){try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){alert("Foto troppo grande per il prototipo: prova senza foto.")}}
+const CFG=window.CONFIG||{};
+const CSV=(CFG.FOGLIO_CSV||"").trim(), MODULO=(CFG.MODULO||"").trim();
+const VERO=!!CSV; // true quando il sito legge dal foglio Google
+let nuovi=VERO?[]:carica();
+let ultimoId=null;
+
+function tutti(){return [...nuovi,...BASE]}
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fData(d){if(!d)return"";const x=new Date(d+"T12:00");return x.getDate()+" "+MESI[x.getMonth()]+" "+x.getFullYear()}
+function tag(l){return `<span class="tag ${l.includes("Santuario")?"santuario":""}">${esc(l)}</span>`}
+
+function cardAvviso(a){
+  const cl=a.id===ultimoId?" nuovo":"";
+  return `<div class="card avviso${cl}">${tag(a.luogo)}<span class="meta">${fData(a.data)}</span>
+    <h3 style="margin-top:6px">${esc(a.titolo)}</h3><div>${esc(a.testo).replace(/\n/g,"<br>")}</div>
+    ${a.foto?`<img src="${a.foto}" alt="">`:""}</div>`;
+}
+function cardEvento(e){
+  const d=e.data?new Date(e.data+"T12:00"):null;const cl=e.id===ultimoId?" nuovo":"";
+  return `<div class="card${cl}"><div class="evento"><div class="data"><b>${d?d.getDate():"?"}</b><span>${d?MESI[d.getMonth()]:""}</span></div>
+    <div>${tag(e.luogo)}<span class="meta">${e.ora?"ore "+esc(e.ora):""}</span><h3 style="margin-top:4px">${esc(e.titolo)}</h3>
+    <div>${esc(e.testo)}</div>${e.foto?`<img src="${e.foto}" style="max-width:100%;border-radius:8px;margin-top:8px" alt="">`:""}</div></div></div>`;
+}
+
+let filtroAvv="Tutte",filtroOr="Tutte";
+const LUOGHI=["Tutte","Trivolzio","Bereguardo","Trovo","Frazioni","Santuario San Riccardo"];
+function filtri(el,cur,fn){
+  el.innerHTML=LUOGHI.map(l=>`<button class="${l===cur?"on":""}">${l}</button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>fn(b.textContent));
+}
+function passaLuogo(item,f){
+  if(f==="Tutte")return true;
+  return item.luogo===f||item.luogo==="Tutta l'Unità Pastorale"||(f==="Santuario San Riccardo"&&item.luogo==="Trivolzio"&&false);
+}
+
+function orariCorrenti(){
+  // i "cambi orario" inviati dal modulo diventano righe con nota evidenziata
+  const extra=tutti().filter(x=>x.tipo==="Orario").map(x=>({g:x.data?GIORNI[new Date(x.data+"T12:00").getDay()]+" "+fData(x.data):"",ora:x.ora||"",luogo:x.luogo,chiesa:"",note:"⚠️ "+x.titolo+(x.testo?" – "+x.testo:""),id:x.id}));
+  return [...extra,...ORARI];
+}
+
+function render(){
+  const avv=tutti().filter(x=>x.tipo==="Avviso").sort((a,b)=>(b.data||"").localeCompare(a.data||""));
+  const ev=tutti().filter(x=>x.tipo==="Evento").sort((a,b)=>(a.data||"").localeCompare(b.data||""));
+  const t=new Date(),oggiISO=[t.getFullYear(),String(t.getMonth()+1).padStart(2,"0"),String(t.getDate()).padStart(2,"0")].join("-");
+  const prossimi=ev.filter(e=>(e.data||"")>=oggiISO);
+  const orarioNuovi=tutti().filter(x=>x.tipo==="Orario"&&(!x.data||x.data>=oggiISO));
+
+  // home
+  const homeItems=[...orarioNuovi.map(o=>({...o,titolo:"⛪ "+o.titolo,testo:(o.data?fData(o.data)+(o.ora?" ore "+o.ora:"")+". ":"")+(o.testo||"")})),...avv].slice(0,4);
+  document.getElementById("home-avvisi").innerHTML=homeItems.map(cardAvviso).join("")||"<p>Nessun avviso.</p>";
+  document.getElementById("home-eventi").innerHTML=(prossimi.length?prossimi.slice(0,3).map(cardEvento).join(""):"<p>Nessun evento in programma.</p>");
+  const oggi=GIORNI[new Date().getDay()];
+  const ord=["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Domenica"];
+  const inGiorno=g=>{if(g.includes("–")){const [x,y]=g.split("–");const i=ord.indexOf(oggi);return i>=ord.indexOf(x)&&i<=ord.indexOf(y)}return g.includes(oggi)};
+  const mo=ORARI.filter(o=>inGiorno(o.g));
+  document.getElementById("home-oggi").innerHTML=`<div class="meta">${oggi}</div>`+(mo.length?mo.map(o=>`<div class="sans" style="margin-top:6px"><b>${o.ora}</b> · ${o.luogo==="Frazioni"?o.chiesa:o.luogo}${o.luogo!=="Frazioni"&&o.chiesa.includes("RSA")?" (RSA)":""}</div>`).join(""):"<div class='sans'>Nessuna Messa feriale in programma</div>")+`<p class="sans" style="margin:10px 0 0"><a href="#" data-goto="orari">Tutti gli orari →</a></p>`;
+
+  // avvisi
+  filtri(document.getElementById("filtri-avvisi"),filtroAvv,f=>{filtroAvv=f;render()});
+  const la=avv.filter(a=>passaLuogo(a,filtroAvv));
+  document.getElementById("lista-avvisi").innerHTML=la.length?la.map(cardAvviso).join(""):"<p>Nessun avviso.</p>";
+  document.getElementById("santuario-avvisi").innerHTML=avv.filter(a=>a.luogo.includes("Santuario")).map(a=>`<p class="sans" style="margin:0 0 8px"><b>${esc(a.titolo)}</b><br><span class="meta">${fData(a.data)}</span></p>`).join("")||"<p class='meta'>Nessun avviso</p>";
+
+  // eventi
+  document.getElementById("lista-eventi").innerHTML=ev.map(cardEvento).join("")||"<p>Nessun evento in programma.</p>";
+
+  // orari
+  filtri(document.getElementById("filtri-orari"),filtroOr,f=>{filtroOr=f;render()});
+  const lo=orariCorrenti().filter(o=>filtroOr==="Tutte"||o.luogo===filtroOr||(filtroOr==="Santuario San Riccardo"&&o.chiesa.includes("Riccardo")));
+  document.getElementById("tab-orari").innerHTML=lo.map(o=>`<tr style="${o.id?"background:#fff8e1":""}" class="${o.id===ultimoId?"nuovo":""}"><td>${esc(o.g)}</td><td><b>${esc(o.ora)}</b></td><td>${o.luogo==="Frazioni"&&o.chiesa?esc(o.chiesa):esc(o.luogo)+(o.chiesa?" – "+esc(o.chiesa):"")}</td><td>${esc(o.note)}</td></tr>`).join("");
+
+  renderFoglioSett();
+  renderGallerie();
+  renderFoglio();
+  document.querySelectorAll("[data-goto]").forEach(a=>a.onclick=e=>{e.preventDefault();pagina(a.dataset.goto)});
+}
+
+function renderFoglioSett(){
+  const f=[...nuovi.filter(x=>x.tipo==="Foglio"),...BASE.filter(x=>x.tipo==="Foglio").sort((a,b)=>b.data.localeCompare(a.data)||b.id-a.id),FOGLIO_BASE][0];
+  const testo=esc(f.testo).split("\n").map(r=>/^[A-ZÀ-Ü ]{6,}$/.test(r.trim())||/^(Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato|Domenica)\s/.test(r)?`<b>${r}</b>`:r).join("\n");
+  document.getElementById("foglio-contenuto").innerHTML=`<div class="card${f.id===ultimoId?" nuovo":""}"><h3>${esc(f.titolo)}</h3>${f.inserito?`<div class="meta">Pubblicato il ${esc(f.inserito)}</div>`:""}
+    <div class="foglio-testo" style="margin-top:12px">${testo}</div></div>`;
+}
+function albumTutti(){
+  const dalModulo=tutti().filter(x=>x.tipo==="Galleria").map(x=>({id:"m"+x.id,mid:x.id,titolo:x.titolo,luogo:x.luogo,data:x.data,testo:x.testo,
+    fotos:(x.fotos&&x.fotos.filter(Boolean).length)?x.fotos.filter(Boolean):[seg("#9be15d","#00e3ae","📷","Nessuna foto caricata")]}));
+  return [...dalModulo,...ALBUM].sort((a,b)=>(b.data||"").localeCompare(a.data||""));
+}
+function renderGallerie(){
+  document.getElementById("album-grid").innerHTML=albumTutti().map(a=>`<div class="album${a.mid===ultimoId?" nuovo":""}" data-a="${a.id}">
+    <div class="cover" style="background-image:url(&quot;${a.fotos[0]}&quot;)"></div>
+    <div class="info">${tag(a.luogo)}<h3 style="margin:6px 0 2px;font-size:17px">${esc(a.titolo)}</h3><span class="meta">${fData(a.data)} · ${a.fotos.length} foto</span></div></div>`).join("");
+  document.querySelectorAll(".album").forEach(el=>el.onclick=()=>apriAlbum(el.dataset.a));
+}
+function apriAlbum(id){
+  const a=albumTutti().find(x=>x.id===id);if(!a)return;
+  document.getElementById("gal-lista").classList.add("hidden");document.getElementById("gal-album").classList.remove("hidden");
+  document.getElementById("gal-contenuto").innerHTML=`<h2>${esc(a.titolo)}</h2>${tag(a.luogo)}<span class="meta">${fData(a.data)}</span><p>${esc(a.testo)}</p>
+    <div class="foto-grid">${a.fotos.map(f=>`<img src="${f}" alt="">`).join("")}</div>`;
+  document.querySelectorAll("#gal-contenuto img").forEach(i=>i.onclick=()=>{const lb=document.getElementById("lightbox");lb.querySelector("img").src=i.src;lb.classList.add("on")});
+  window.scrollTo(0,0);
+}
+function chiudiAlbum(){document.getElementById("gal-lista").classList.remove("hidden");document.getElementById("gal-album").classList.add("hidden")}
+document.getElementById("gal-indietro").onclick=e=>{e.preventDefault();chiudiAlbum()};
+document.getElementById("lightbox").onclick=()=>document.getElementById("lightbox").classList.remove("on");
+
+let foglioTab="contenuti";
+function renderFoglio(){
+  const cols="ABCDEFGH".split("");
+  if(foglioTab==="contenuti"){
+    const h=["Informazioni cronologiche","Indirizzo email","Cosa vuoi pubblicare?","Per quale comunità?","Titolo","Data","Ora","Testo"];
+    document.getElementById("sheet-head").innerHTML=`<tr><th></th>${cols.map(c=>`<th>${c}</th>`).join("")}</tr><tr><td class="n">1</td>${h.map(x=>`<td><b>${x}</b></td>`).join("")}</tr>`;
+    const righe=[...BASE].reverse().concat(nuovi.slice().reverse());
+    document.getElementById("sheet-body").innerHTML=righe.map((r,i)=>`<tr class="${r.id===ultimoId||nuovi.includes(r)?"hl":""}"><td class="n">${i+2}</td><td>${esc(r.inserito)}</td><td>${esc(r.autore)}@gmail.com</td><td>${esc(r.tipo)}</td><td>${esc(r.luogo)}</td><td>${esc(r.titolo)}</td><td>${fData(r.data)}</td><td>${esc(r.ora||"")}</td><td>${esc(r.testo)}</td></tr>`).join("");
+  } else {
+    const h=["Giorno","Ora","Paese","Chiesa","Note"];
+    document.getElementById("sheet-head").innerHTML=`<tr><th></th>${cols.slice(0,5).map(c=>`<th>${c}</th>`).join("")}</tr><tr><td class="n">1</td>${h.map(x=>`<td><b>${x}</b></td>`).join("")}</tr>`;
+    document.getElementById("sheet-body").innerHTML=ORARI.map((o,i)=>`<tr><td class="n">${i+2}</td><td>${o.g}</td><td>${o.ora}</td><td>${o.luogo}</td><td>${o.chiesa}</td><td>${o.note}</td></tr>`).join("");
+  }
+}
+document.querySelectorAll("#sheet-tabs span").forEach(s=>s.onclick=()=>{foglioTab=s.dataset.s;document.querySelectorAll("#sheet-tabs span").forEach(x=>x.classList.toggle("on",x===s));renderFoglio()});
+
+// navigazione
+function pagina(p){
+  if(p==="gallerie")chiudiAlbum();
+  document.querySelectorAll(".pagina").forEach(s=>s.classList.toggle("on",s.id==="p-"+p));
+  document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>pagina(a.dataset.p));
+function vista(v){
+  document.querySelectorAll(".vista").forEach(s=>{s.classList.toggle("on",s.id==="v-"+v);s.style.display=(s.id==="v-"+v)?"block":"none"});
+  document.querySelectorAll(".proto button").forEach(b=>b.classList.toggle("on",b.dataset.vista===v));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".proto button").forEach(b=>b.onclick=()=>vista(b.dataset.vista));
+document.querySelectorAll("[data-vista-link]").forEach(a=>a.onclick=e=>{e.preventDefault();vista(a.dataset.vistaLink);const u=tutti().find(x=>x.id===ultimoId);pagina(u&&u.tipo==="Galleria"?"gallerie":u&&u.tipo==="Foglio"?"foglio":"home")});
+
+// modulo
+const form=document.getElementById("modulo");
+form.foto.onchange=()=>{const n=form.foto.files.length;document.getElementById("foto-nome").textContent=n>1?n+" foto selezionate":(form.foto.files[0]?.name||"")};
+function leggiFoto(file){return new Promise(r=>{if(!file)return r(null);const img=new Image();const fr=new FileReader();
+  fr.onload=()=>{img.onload=()=>{const c=document.createElement("canvas");const s=Math.min(1,600/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",0.6))};img.src=fr.result};fr.readAsDataURL(file)})}
+form.onsubmit=async e=>{
+  e.preventDefault();
+  const fd=new FormData(form);const now=new Date();
+  const item={id:Date.now(),tipo:fd.get("tipo"),luogo:fd.get("luogo"),titolo:fd.get("titolo"),data:fd.get("data")||now.toISOString().slice(0,10),ora:fd.get("ora"),testo:fd.get("testo"),
+    foto:(fd.get("tipo")==="Galleria"||fd.get("tipo")==="Foglio"||!(form.foto.files[0]&&form.foto.files[0].type.startsWith("image")))?null:await leggiFoto(form.foto.files[0]),
+    fotos:fd.get("tipo")==="Galleria"?await Promise.all([...form.foto.files].slice(0,8).map(leggiFoto)):null,inserito:now.toLocaleDateString("it-IT")+" "+now.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}),autore:"volontario"};
+  nuovi.unshift(item);salva(nuovi);ultimoId=item.id;render();
+  form.classList.add("hidden");document.getElementById("ok").classList.remove("hidden");
+};
+document.getElementById("altra").onclick=e=>{e.preventDefault();form.reset();document.getElementById("foto-nome").textContent="";form.classList.remove("hidden");document.getElementById("ok").classList.add("hidden")};
+document.getElementById("reset").onclick=()=>{nuovi=[];salva(nuovi);ultimoId=null;render()};
+
+// ---- Lettura dal foglio Google pubblicato in formato CSV ----
+function leggiCSV(t){
+  const righe=[];let r=[],c="",q=false;
+  for(let i=0;i<t.length;i++){const k=t[i];
+    if(q){if(k==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=k}
+    else if(k==='"')q=true;
+    else if(k===","){r.push(c);c=""}
+    else if(k==="\n"){r.push(c);righe.push(r);r=[];c=""}
+    else if(k!=="\r")c+=k}
+  if(c||r.length){r.push(c);righe.push(r)}
+  return righe;
+}
+function isoData(d){
+  let m=(d||"").match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);
+  if(m)return m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");
+  m=(d||"").match(/^\d{4}-\d{2}-\d{2}/);return m?m[0]:"";
+}
+function oraBreve(o){const m=(o||"").match(/^(\d{1,2})[:.](\d{2})/);return m?m[1].padStart(2,"0")+":"+m[2]:""}
+function tipoDa(t){t=(t||"").toLowerCase();return t.includes("evento")?"Evento":t.includes("orario")?"Orario":t.includes("foglio")?"Foglio":t.includes("avviso")?"Avviso":""}
+function righeInContenuti(righe){
+  const h=(righe[0]||[]).map(x=>x.trim().toLowerCase());
+  const col=n=>h.findIndex(x=>x.startsWith(n));
+  const i={tipo:col("cosa"),luogo:col("per quale"),titolo:col("titolo"),data:col("data"),ora:col("ora"),testo:col("testo")};
+  if(i.tipo<0||i.titolo<0||i.testo<0)throw new Error("intestazioni non riconosciute");
+  const v=(r,k)=>i[k]<0?"":(r[i[k]]||"").trim();
+  return righe.slice(1).map((r,n)=>({id:n+1,tipo:tipoDa(v(r,"tipo")),luogo:v(r,"luogo")||"Tutta l'Unità Pastorale",titolo:v(r,"titolo"),data:isoData(v(r,"data")),ora:oraBreve(v(r,"ora")),testo:v(r,"testo"),inserito:"",autore:""})).filter(x=>x.tipo&&x.titolo);
+}
+function stato(m){const e=document.getElementById("stato");e.textContent=m;e.classList.toggle("hidden",!m)}
+async function avvio(){
+  if(MODULO.startsWith("https://")){
+    const b=document.querySelector('.proto [data-vista="vol"]');b.textContent="✍️ Pubblica un contenuto";b.onclick=()=>window.open(MODULO,"_blank","noopener");
+  }
+  if(VERO){
+    document.querySelector('.proto [data-vista="foglio"]').remove();
+    if(!MODULO)document.querySelector('.proto [data-vista="vol"]').remove();
+    document.getElementById("proto-info").textContent="non è il sito ufficiale; avvisi ed eventi letti dal foglio Google";
+    BASE=[];stato("Carico gli avvisi…");
+    vista("sito");render();
+    try{
+      const x=await fetch(CSV);if(!x.ok)throw new Error("HTTP "+x.status);
+      const t=await x.text();if(t.trimStart().startsWith("<"))throw new Error("il link non è in formato CSV");
+      BASE=righeInContenuti(leggiCSV(t));stato("");
+    }catch(e){console.error(e);stato("Non riesco a leggere il foglio Google ("+e.message+"). Controlla il link in config.js e che il foglio sia pubblicato come CSV.")}
+    render();return;
+  }
+  vista("sito");render();
+}
+avvio();
+</script>
+</body>
+</html>
