@@ -108,7 +108,20 @@
   .gf-invia{background:var(--viola);color:#fff;border:0;border-radius:4px;padding:10px 22px;font:inherit;font-weight:500;cursor:pointer}
   .gf-ok{background:#fff;border-radius:8px;border-top:10px solid var(--viola);padding:20px}
   .foto-btn{display:inline-block;border:1px solid #dadce0;border-radius:4px;padding:7px 12px;color:var(--viola);cursor:pointer;font-size:14px}
-  .hidden{display:none}
+  .hidden{display:none!important}
+  .ante{flex:1 1 320px;max-width:420px;font-family:Georgia,serif}
+  .ante>h2{font-family:Georgia,serif;font-size:22px}
+  .ante .dove{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;background:#e6f4ea;border:1px solid #b7dfc3;border-radius:8px;padding:10px 14px;margin-bottom:14px}
+  .errore{color:#d93025;font-size:14px}
+  body.mappa [data-fonte]{outline:2px dashed #888;outline-offset:4px;border-radius:6px;margin-top:34px;position:relative}
+  body.mappa [data-fonte]::before{content:attr(data-fonte);position:absolute;top:-26px;left:0;z-index:2;font:600 12px/1.3 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#666;color:#fff;padding:3px 9px;border-radius:9px;white-space:nowrap}
+  body.mappa [data-fonte^="📱"]{outline-color:var(--verde)}
+  body.mappa [data-fonte^="📱"]::before{background:var(--verde)}
+  @media(max-width:820px){.grid[style]{grid-template-columns:minmax(0,1fr)!important}}
+  @media(min-width:860px){.vol .wrap{display:grid;grid-template-columns:minmax(0,430px) 360px;grid-template-rows:auto 1fr;gap:20px 50px}.vol .spiega{max-width:none}.vol .telefono{grid-column:2;grid-row:1/3}.vol .ante{grid-column:1;grid-row:2;max-width:none}}
+  .fonti{width:100%;border-collapse:collapse;font-size:15px}
+  .fonti th,.fonti td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--bordo)}
+  .scorri{overflow-x:auto}
 
   /* FOGLIO */
   .foglio{display:none;padding:26px 16px 60px;font-family:Arial,sans-serif}
@@ -144,6 +157,7 @@
     <button data-vista="vol">📱 Il volontario aggiorna</button>
     <button data-vista="foglio">📊 Il foglio Google</button>
     <button data-vista="come">❓ Come funziona</button>
+    <button id="btn-mappa" aria-pressed="false">🔎 Da dove arrivano i contenuti</button>
   </div>
 </div>
 
@@ -177,7 +191,7 @@
 
   <!-- HOME -->
   <section class="pagina on" id="p-home">
-    <div class="hero">
+    <div class="hero" data-fonte="✏️ testo fisso">
       <span class="tag santuario">Natale 2026</span>
       <h2>Buon Natale dalla nostra comunità!</h2>
       <p>«Questo per voi il segno: troverete un bambino avvolto in fasce, adagiato in una mangiatoia» (Lc 2,12). <b>Buon Santo Natale di vera pace!</b><br><span class="meta">don Emanuele, don Luigi, don Giacomo, fra Anselmo</span></p>
@@ -186,15 +200,15 @@
     <div class="grid">
       <div>
         <h2>Ultimi avvisi</h2>
-        <div id="home-avvisi"></div>
+        <div id="home-avvisi" data-fonte="📱 dal modulo: gli ultimi avvisi"></div>
         <p><a href="#" data-goto="avvisi">Tutti gli avvisi →</a></p>
       </div>
       <div>
         <h2>Messe di oggi</h2>
         <p class="meta">Orario abituale: nelle feste può cambiare, vedi il foglio settimanale.</p>
-        <div class="card" id="home-oggi"></div>
+        <div class="card" id="home-oggi" data-fonte="✏️ orario abituale, fisso"></div>
         <h2>Prossimi eventi</h2>
-        <div id="home-eventi"></div>
+        <div id="home-eventi" data-fonte="📱 dal modulo: i prossimi eventi"></div>
       </div>
     </div>
   </section>
@@ -205,27 +219,27 @@
     <p class="meta">Orario abituale di tutte le chiese dell'Unità Pastorale, ricavato dal foglio settimanale (gli orari feriali sono da verificare). Le variazioni arrivano dal modulo "Cambio orario" e compaiono in giallo.</p>
     <p class="sans" style="font-size:14px">Confessioni: Trivolzio II sabato del mese, Bereguardo III sabato, Trovo IV sabato, dalle 11.00 alle 12.00.</p>
     <div class="filtri" id="filtri-orari"></div>
-    <table class="orari"><thead><tr><th>Giorno</th><th>Ora</th><th>Chiesa</th><th>Note</th></tr></thead><tbody id="tab-orari"></tbody></table>
+    <div data-fonte="📱 dal modulo: solo i cambi, in giallo"><table class="orari"><thead><tr><th>Giorno</th><th>Ora</th><th>Chiesa</th><th>Note</th></tr></thead><tbody id="tab-orari"></tbody></table></div>
   </section>
 
   <!-- FOGLIO SETTIMANALE -->
   <section class="pagina" id="p-foglio">
     <h2>Foglio settimanale</h2>
     <p class="meta">Chi prepara il foglietto lo incolla nel modulo così com'è: il sito lo pubblica in un solo invio.</p>
-    <div id="foglio-contenuto"></div>
+    <div id="foglio-contenuto" data-fonte="📱 dal modulo: Foglio settimanale"></div>
   </section>
 
   <!-- AVVISI -->
   <section class="pagina" id="p-avvisi">
     <h2>Avvisi</h2>
     <div class="filtri" id="filtri-avvisi"></div>
-    <div id="lista-avvisi"></div>
+    <div id="lista-avvisi" data-fonte="📱 dal modulo: Avviso"></div>
   </section>
 
   <!-- EVENTI -->
   <section class="pagina" id="p-eventi">
     <h2>Calendario</h2>
-    <div id="lista-eventi"></div>
+    <div id="lista-eventi" data-fonte="📱 dal modulo: Evento"></div>
   </section>
 
   <!-- GALLERIE -->
@@ -233,7 +247,7 @@
     <div id="gal-lista">
       <h2>Gallerie fotografiche</h2>
       <p class="meta">Album di esempio con immagini segnaposto. Nel sito definitivo le foto arriveranno dal modulo o da una cartella condivisa.</p>
-      <div class="album-grid" id="album-grid"></div>
+      <div class="album-grid" id="album-grid" data-fonte="🖼️ foto di esempio"></div>
       <div class="nota-privacy">🔒 Le foto di minori si pubblicano solo con la liberatoria dei genitori. Un referente controlla le foto prima che compaiano sul sito.</div>
     </div>
     <div id="gal-album" class="hidden">
@@ -249,8 +263,8 @@
     <div class="grid">
       <div>
         <img class="slot" src="immagini/santuario.jpg" alt="Il Santuario di San Riccardo Pampuri a Trivolzio" onerror="this.remove()">
-        <div class="card">
-          <h3>San Riccardo Pampuri (1897–1930)</h3>
+        <div class="card" data-fonte="✏️ testo fisso">
+      <h3>San Riccardo Pampuri (1897–1930)</h3>
           <img class="slot" src="immagini/san-riccardo.jpg" alt="San Riccardo Pampuri" onerror="this.remove()">
           <p>Erminio Filippo Pampuri nasce a Trivolzio il 2 agosto 1897, decimo di undici figli. Rimasto presto senza la mamma, cresce con gli zii a Torrino. Durante la Grande Guerra presta servizio nella sanità militare e nel 1921 si laurea in medicina a Pavia a pieni voti.</p>
           <p>Diventa medico condotto a Morimondo, dove anima anche il circolo dei giovani di Azione Cattolica. Nel 1927 entra a Milano nell'Ordine Ospedaliero di San Giovanni di Dio, i Fatebenefratelli, e a Brescia dirige il gabinetto dentistico dell'ospedale. Muore a Milano il 1° maggio 1930, a 33 anni.</p>
@@ -258,8 +272,8 @@
           <p class="motto">«Fare tutto, anche le cose minime, con amore grande»</p>
           <p class="sans"><a href="https://www.santuariosanriccardotrivolzio.it/erminio-filippo-pampuri">La biografia completa sul sito del Santuario →</a></p>
         </div>
-        <div class="card">
-          <h3>Il Santuario e il museo</h3>
+        <div class="card" data-fonte="✏️ testo fisso">
+      <h3>Il Santuario e il museo</h3>
           <p>La chiesa risale al 1620 circa e sostituì un edificio più antico ormai in rovina. Il campanile quattrocentesco, con la guglia a cono, è il simbolo del paese. Dal 1951 la chiesa custodisce le reliquie di San Riccardo, esposte dal 1997 in una teca di vetro nella cappella a lui dedicata.</p>
           <p>Accanto alla casa parrocchiale, in una sala sotto il chiostro, un piccolo museo raccoglie oggetti e ricordi del santo.</p>
           <div class="slot-grid"><img src="immagini/museo-1.jpg" alt="Museo San Riccardo Pampuri" onerror="this.remove()"><img src="immagini/museo-2.jpg" alt="Museo San Riccardo Pampuri" onerror="this.remove()"><img src="immagini/museo-3.jpg" alt="Museo San Riccardo Pampuri" onerror="this.remove()"><img src="immagini/museo-4.jpg" alt="Museo San Riccardo Pampuri" onerror="this.remove()"><img src="immagini/museo-5.jpg" alt="Museo San Riccardo Pampuri" onerror="this.remove()"><img src="immagini/museo-6.jpg" alt="Museo San Riccardo Pampuri" onerror="this.remove()"></div>
@@ -277,15 +291,15 @@
           <p>Le intenzioni vengono ricordate nella Messa domenicale delle ore 16.30 a Trivolzio, seguita dall'Adorazione Eucaristica.</p>
           <p><a href="https://www.santuariosanriccardotrivolzio.it/" class="sans">✍️ Scrivi la tua intenzione sul sito del Santuario</a></p>
         </div>
-        <div class="card">
-          <h3>Come arrivare</h3>
+        <div class="card" data-fonte="✏️ testo fisso">
+      <h3>Come arrivare</h3>
           <p>Autostrada A7 Milano–Genova, uscita Bereguardo, poi indicazioni per Trivolzio. I gruppi di pellegrini sono invitati a prenotare in parrocchia: 0382 928360.</p>
         </div>
         <div class="card">
           <h3>Materiali</h3>
           <p class="sans">📄 <a href="https://irp.cdn-website.com/6ef55efc/files/uploaded/Preghiera_a_San_Riccardo-0b5d2bac.pdf">Preghiera a San Riccardo (PDF)</a><br>💛 <a href="https://www.santuariosanriccardotrivolzio.it/contatti">Sostieni il Santuario</a></p>
         </div>
-        <div class="card"><h3>Avvisi del Santuario</h3><div id="santuario-avvisi"></div></div>
+        <div class="card" data-fonte="📱 dal modulo: Avviso + Santuario"><h3>Avvisi del Santuario</h3><div id="santuario-avvisi"></div></div>
       </div>
     </div>
   </section>
@@ -294,27 +308,27 @@
   <section class="pagina" id="p-parrocchie">
     <h2>Le parrocchie dell'Unità Pastorale</h2>
     <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
-      <div class="card"><h3>Trivolzio</h3><p>Parrocchia dei Santi Cornelio e Cipriano martiri<br>Piazza Santuario</p><p class="meta">Sede del Santuario di San Riccardo Pampuri e della RSA "San Riccardo Pampuri"</p></div>
-      <div class="card"><h3>Bereguardo</h3><p>Parrocchia di Bereguardo e Zelata<br>Oratorio Piergiorgio Frassati</p><p class="meta">Chiese anche a San Zeno, Zelata e Torrino · RSA Cà Visconti</p></div>
-      <div class="card"><h3>Trovo</h3><p>Chiesa di San Biagio</p><p class="meta">Celebrazioni anche a Papiago e Cascina Moriano</p></div>
+      <div class="card" data-fonte="✏️ testo fisso"><h3>Trivolzio</h3><p>Parrocchia dei Santi Cornelio e Cipriano martiri<br>Piazza Santuario</p><p class="meta">Sede del Santuario di San Riccardo Pampuri e della RSA "San Riccardo Pampuri"</p></div>
+      <div class="card" data-fonte="✏️ testo fisso"><h3>Bereguardo</h3><p>Parrocchia di Bereguardo e Zelata<br>Oratorio Piergiorgio Frassati</p><p class="meta">Chiese anche a San Zeno, Zelata e Torrino · RSA Cà Visconti</p></div>
+      <div class="card" data-fonte="✏️ testo fisso"><h3>Trovo</h3><p>Chiesa di San Biagio</p><p class="meta">Celebrazioni anche a Papiago e Cascina Moriano</p></div>
     </div>
-    <div class="card"><h3>I nostri sacerdoti</h3><p>don Emanuele (parroco) · don Luigi Viola · don Giacomo Ravizza · fra Anselmo</p></div>
-    <div class="card"><h3>Gruppi e attività</h3><p>Catechismo (gruppi San Francesco, San Domenico Savio, San Carlo Acutis, Santa Madre Teresa), oratori di Trivolzio e Bereguardo, chierichetti, Caritas, adolescenti e giovani… ogni gruppo può avere la sua scheda, con referente e orari.</p></div>
+    <div class="card" data-fonte="✏️ testo fisso"><h3>I nostri sacerdoti</h3><p>don Emanuele (parroco) · don Luigi Viola · don Giacomo Ravizza · fra Anselmo</p></div>
+    <div class="card" data-fonte="✏️ testo fisso"><h3>Gruppi e attività</h3><p>Catechismo (gruppi San Francesco, San Domenico Savio, San Carlo Acutis, Santa Madre Teresa), oratori di Trivolzio e Bereguardo, chierichetti, Caritas, adolescenti e giovani… ogni gruppo può avere la sua scheda, con referente e orari.</p></div>
   </section>
 
   <!-- CONTATTI -->
   <section class="pagina" id="p-contatti">
     <h2>Contatti</h2>
-    <div class="card">
+    <div class="card" data-fonte="✏️ testo fisso">
       <h3>Segreteria parrocchiale di Trivolzio</h3>
       <p class="sans">Piazza Santuario, Trivolzio (PV)<br>📞 0382 928360 · ✉️ parrocchiatrivolzio@gmail.com<br>Lunedì 9.30–11.30 · Mercoledì e Venerdì 9.30–11.30 e 15.30–18.00</p>
       <p class="meta">Per contattare il parroco e i sacerdoti, informazioni, intenzioni per le S. Messe, Sacramenti, documenti e certificati, gruppi e pellegrinaggi.</p>
     </div>
-    <div class="card">
+    <div class="card" data-fonte="✏️ testo fisso">
       <h3>Parrocchia di Bereguardo</h3>
       <p class="sans">📞 0382 928032 · ✉️ bereguardo.zelata@parrocchie.diocesi.pavia.it</p>
     </div>
-    <div class="card">
+    <div class="card" data-fonte="✏️ testo fisso">
       <h3>Seguici</h3>
       <p class="sans">📱 Canale WhatsApp "Bollettino Unità Pastorale S. Riccardo Pampuri"<br>👍 Facebook: Parrocchia e oratorio di Bereguardo</p>
     </div>
@@ -328,16 +342,16 @@
 <div id="v-vol" class="vista vol">
   <div class="wrap">
     <div class="spiega">
-      <h2>Così si pubblica un avviso</h2>
+      <h2>Così si pubblica un contenuto</h2>
       <p>Il volontario apre il link del modulo sul telefono (si può salvare come icona nella schermata Home, come un'app).</p>
       <ol>
-        <li>Sceglie cosa pubblicare: <b>avviso</b>, <b>evento</b>, <b>cambio orario</b>, <b>galleria foto</b> o l'intero <b>foglio settimanale</b>.</li>
-        <li>Sceglie la parrocchia, scrive titolo e testo, se vuole aggiunge una foto.</li>
+        <li>Sceglie cosa pubblicare: la scelta decide <b>in quale sezione</b> finisce.</li>
+        <li>Sceglie la comunità, scrive titolo e testo. L'anteprima mostra subito il risultato.</li>
         <li>Preme <b>Invia</b>. Fine: appena un referente approva, compare sul sito.</li>
       </ol>
-      <p><b>Provate voi!</b> Compilate il modulo qui a fianco e poi tornate su <a href="#" data-vista-link="sito">🌐 Il sito</a>: troverete il vostro avviso evidenziato in verde.</p>
-      <p class="meta" style="font-size:13px;color:#777">Nel prototipo i dati restano solo su questo computer. Nel sito vero il modulo sarà un Modulo Google della parrocchia.</p>
-      <p><button id="reset" class="foto-btn" style="background:#fff">↺ Cancella le prove</button></p>
+      <p class="solo-demo"><b>Provate voi!</b> Compilate il modulo qui a fianco e poi tornate su <a href="#" data-vista-link="sito">🌐 Il sito</a>: troverete il vostro avviso evidenziato in verde.</p>
+      <p class="meta solo-demo" style="font-size:13px;color:#777">Nel prototipo i dati restano solo su questo computer. Nel sito vero il modulo sarà un Modulo Google della parrocchia.</p>
+      <p class="solo-demo"><button id="reset" class="foto-btn" style="background:#fff">↺ Cancella le prove</button></p>
     </div>
 
     <div class="telefono">
@@ -354,7 +368,7 @@
               <label><input type="radio" name="tipo" value="Avviso" checked> 📢 Avviso</label>
               <label><input type="radio" name="tipo" value="Evento"> 📅 Evento</label>
               <label><input type="radio" name="tipo" value="Orario"> ⛪ Cambio orario Messa</label>
-              <label><input type="radio" name="tipo" value="Galleria"> 🖼️ Galleria foto</label>
+              <label class="solo-demo"><input type="radio" name="tipo" value="Galleria"> 🖼️ Galleria foto</label>
               <label><input type="radio" name="tipo" value="Foglio"> 📰 Foglio settimanale (incolla tutto il testo)</label>
             </div>
           </div>
@@ -379,23 +393,28 @@
             <label class="t">Testo</label>
             <textarea name="testo" placeholder="La tua risposta"></textarea>
           </div>
-          <div class="gf-q">
+          <div class="gf-q solo-demo">
             <label class="t">Foto <span style="color:#5f6368;font-size:13px">(una per gli avvisi, più di una per le gallerie)</span></label>
             <label class="foto-btn">📷 Aggiungi file<input type="file" name="foto" accept="image/*,application/pdf" multiple class="hidden"></label>
             <span id="foto-nome" style="font-size:13px;color:#5f6368;margin-left:8px"></span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px">
             <button class="gf-invia" type="submit">Invia</button>
-            <span style="font-size:12px;color:#5f6368">Moduli Google (simulazione)</span>
+            <span id="modulo-nota" style="font-size:12px;color:#5f6368">Simulazione</span>
           </div>
         </form>
         <div class="gf-ok hidden" id="ok">
           <h3 style="font-weight:400;font-size:22px;margin:0 0 10px">Pubblica sul sito</h3>
-          <p>✅ La tua risposta è stata registrata. Grazie!</p>
-          <p style="font-size:14px;color:#5f6368">Il contenuto è già visibile sul sito.</p>
+          <p>✅ Inviato. Grazie!</p>
+          <p style="font-size:14px;color:#5f6368" id="ok-testo">Il contenuto è già visibile sul sito.</p>
           <p><a href="#" data-vista-link="sito">Vai al sito →</a> &nbsp; <a href="#" id="altra">Invia un'altra risposta</a></p>
         </div>
       </div>
+    </div>
+    <div class="ante">
+      <h2>Così apparirà sul sito</h2>
+      <div class="dove" id="ante-dove"></div>
+      <div id="ante-card"></div>
     </div>
   </div>
 </div>
@@ -420,9 +439,24 @@
     <div class="flusso">
       <div class="passo"><div class="ico">📱</div><h3>1. Il volontario</h3><p>compila un modulo dal telefono, come un messaggio.</p></div>
       <div class="freccia">➜</div>
-      <div class="passo"><div class="ico">📊</div><h3>2. Il foglio Google</h3><p>raccoglie tutto in automatico, in ordine.</p></div>
+      <div class="passo"><div class="ico">📊</div><h3>2. Il foglio Google</h3><p>raccoglie tutto in ordine e un referente approva.</p></div>
       <div class="freccia">➜</div>
-      <div class="passo"><div class="ico">🌐</div><h3>3. Il sito</h3><p>mostra subito avvisi, eventi e orari aggiornati.</p></div>
+      <div class="passo"><div class="ico">🌐</div><h3>3. Il sito</h3><p>mostra i contenuti approvati, ognuno nella sua sezione.</p></div>
+    </div>
+    <div class="card">
+      <h3>Come si alimenta ogni sezione</h3>
+      <div class="scorri"><table class="fonti">
+        <tr><th>Sezione</th><th>Cosa scegliere nel modulo</th><th>Cosa succede</th></tr>
+        <tr><td><b>Home</b></td><td>Avviso, Evento o Cambio orario</td><td>Si compone da sola: ultimi quattro fra avvisi e cambi di orario, prossimi tre eventi</td></tr>
+        <tr><td><b>Avvisi</b></td><td>Avviso</td><td>Elenco dal più recente, filtrabile per paese</td></tr>
+        <tr><td><b>Calendario</b></td><td>Evento, con la data</td><td>Elenco in ordine di data</td></tr>
+        <tr><td><b>Orari Messe</b></td><td>Cambio orario Messa</td><td>Riga gialla sopra gli orari abituali, che sono fissi</td></tr>
+        <tr><td><b>Foglio settimanale</b></td><td>Foglio settimanale</td><td>Il nuovo foglio prende il posto del precedente</td></tr>
+        <tr><td><b>Santuario</b></td><td>Avviso, comunità "Santuario San Riccardo"</td><td>Compare nel riquadro degli avvisi del Santuario; gli altri testi sono fissi</td></tr>
+        <tr><td><b>Gallerie</b></td><td>Non ancora disponibile</td><td>Per ora ci sono foto di esempio</td></tr>
+        <tr><td><b>Parrocchie, Contatti</b></td><td>Nessuna</td><td>Testi fissi, li cambia chi gestisce il sito</td></tr>
+      </table></div>
+      <p><b>E la grafica?</b> Chi pubblica scrive solo il contenuto: colori, caratteri e riquadri li mette il sito, uguali per tutti. Per vedere ogni parte sulle pagine, premete <b>🔎 Da dove arrivano i contenuti</b> in alto.</p>
     </div>
     <div class="grid" style="grid-template-columns:1fr 1fr">
       <div class="card">
@@ -617,9 +651,10 @@ function render(){
   document.querySelectorAll("[data-goto]").forEach(a=>a.onclick=e=>{e.preventDefault();pagina(a.dataset.goto)});
 }
 
+function formaFoglio(t){return esc(t).split("\n").map(r=>/^[A-ZÀ-Ü ]{6,}$/.test(r.trim())||/^(Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato|Domenica)\s/.test(r)?`<b>${r}</b>`:r).join("\n");}
 function renderFoglioSett(){
   const f=[...nuovi.filter(x=>x.tipo==="Foglio"),...BASE.filter(x=>x.tipo==="Foglio").sort((a,b)=>b.data.localeCompare(a.data)||b.id-a.id),FOGLIO_BASE][0];
-  const testo=esc(f.testo).split("\n").map(r=>/^[A-ZÀ-Ü ]{6,}$/.test(r.trim())||/^(Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato|Domenica)\s/.test(r)?`<b>${r}</b>`:r).join("\n");
+  const testo=formaFoglio(f.testo);
   document.getElementById("foglio-contenuto").innerHTML=`<div class="card${f.id===ultimoId?" nuovo":""}"><h3>${esc(f.titolo)}</h3>${f.inserito?`<div class="meta">Pubblicato il ${esc(f.inserito)}</div>`:""}
     <div class="foglio-testo" style="margin-top:12px">${testo}</div></div>`;
 }
@@ -672,10 +707,10 @@ function pagina(p){
 document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>pagina(a.dataset.p));
 function vista(v){
   document.querySelectorAll(".vista").forEach(s=>{s.classList.toggle("on",s.id==="v-"+v);s.style.display=(s.id==="v-"+v)?"block":"none"});
-  document.querySelectorAll(".proto button").forEach(b=>b.classList.toggle("on",b.dataset.vista===v));
+  document.querySelectorAll(".proto button[data-vista]").forEach(b=>b.classList.toggle("on",b.dataset.vista===v));
   window.scrollTo(0,0);
 }
-document.querySelectorAll(".proto button").forEach(b=>b.onclick=()=>vista(b.dataset.vista));
+document.querySelectorAll(".proto button[data-vista]").forEach(b=>b.onclick=()=>vista(b.dataset.vista));
 document.querySelectorAll("[data-vista-link]").forEach(a=>a.onclick=e=>{e.preventDefault();vista(a.dataset.vistaLink);const u=tutti().find(x=>x.id===ultimoId);pagina(u&&u.tipo==="Galleria"?"gallerie":u&&u.tipo==="Foglio"?"foglio":"home")});
 
 // modulo
@@ -683,8 +718,39 @@ const form=document.getElementById("modulo");
 form.foto.onchange=()=>{const n=form.foto.files.length;document.getElementById("foto-nome").textContent=n>1?n+" foto selezionate":(form.foto.files[0]?.name||"")};
 function leggiFoto(file){return new Promise(r=>{if(!file)return r(null);const img=new Image();const fr=new FileReader();
   fr.onload=()=>{img.onload=()=>{const c=document.createElement("canvas");const s=Math.min(1,600/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",0.6))};img.src=fr.result};fr.readAsDataURL(file)})}
+const DOVE={Avviso:"Home (ultimi avvisi) e Avvisi",Evento:"Home (prossimi eventi) e Calendario",Orario:"Home e Orari Messe, in giallo",Galleria:"Gallerie",Foglio:"Foglio settimanale, al posto del precedente"};
+function anteprima(){
+  const fd=new FormData(form),x={id:-1,tipo:fd.get("tipo"),luogo:fd.get("luogo"),titolo:fd.get("titolo")||"Il titolo",data:fd.get("data")||"",ora:fd.get("ora")||"",testo:fd.get("testo")||"Il testo che scrivi nel modulo."};
+  let dove=DOVE[x.tipo];if(x.tipo==="Avviso"&&x.luogo.includes("Santuario"))dove="Home, Avvisi e Santuario San Riccardo";
+  document.getElementById("ante-dove").innerHTML="📍 Comparirà in: <b>"+dove+"</b>"+(x.tipo==="Evento"&&!x.data?"<br>⚠️ Per un evento serve la data":"");
+  document.getElementById("ante-card").innerHTML=x.tipo==="Evento"?cardEvento(x):
+    x.tipo==="Foglio"?`<div class="card"><h3>${esc(x.titolo)}</h3><div class="foglio-testo">${formaFoglio(x.testo)}</div></div>`:
+    x.tipo==="Orario"?`<table class="orari"><tr style="background:#fff8e1"><td>${x.data?GIORNI[new Date(x.data+"T12:00").getDay()]+" "+fData(x.data):"Giorno"}</td><td><b>${esc(x.ora||"Ora")}</b></td><td>${esc(x.luogo)}</td><td>⚠️ ${esc(x.titolo)} – ${esc(x.testo)}</td></tr></table>`:cardAvviso(x);
+}
+form.addEventListener("input",()=>{form.data.required=["Evento","Orario"].includes(new FormData(form).get("tipo"));anteprima()});
+form.addEventListener("reset",()=>setTimeout(()=>{form.data.required=false;anteprima()}));
+// ---- Invio al vero Modulo Google ----
+const CAMPI=CFG.CAMPI||{};
+const COLLEGATO=["tipo","luogo","titolo","data","ora","testo"].every(k=>/^\d+$/.test(CAMPI[k]||""))&&/^https:\/\/docs\.google\.com\/forms\/.+\/viewform/.test(MODULO);
+const TIPO_GOOGLE={Orario:"Cambio orario Messa",Foglio:"Foglio settimanale"};
+async function inviaAGoogle(fd){
+  const p=new URLSearchParams(),e=k=>"entry."+CAMPI[k];
+  p.set(e("tipo"),TIPO_GOOGLE[fd.get("tipo")]||fd.get("tipo"));
+  p.set(e("luogo"),fd.get("luogo").replace(/'/g,"’")); // nel Modulo Google l'apostrofo è curvo e l'opzione deve essere identica
+  for(const k of ["titolo","testo"])p.set(e(k),fd.get(k)||"");
+  if(fd.get("data")){const [a,m,g]=fd.get("data").split("-");p.set(e("data")+"_year",a);p.set(e("data")+"_month",+m);p.set(e("data")+"_day",+g)}
+  if(fd.get("ora")){const [o,m]=fd.get("ora").split(":");p.set(e("ora")+"_hour",o);p.set(e("ora")+"_minute",m)}
+  await fetch(MODULO.replace(/\/viewform.*$/,"/formResponse"),{method:"POST",mode:"no-cors",body:p});
+}
 form.onsubmit=async e=>{
   e.preventDefault();
+  if(VERO){
+    const b=form.querySelector(".gf-invia"),n=document.getElementById("modulo-nota");
+    b.disabled=true;n.className="";n.textContent="Invio in corso…";
+    try{await inviaAGoogle(new FormData(form));form.classList.add("hidden");document.getElementById("ok").classList.remove("hidden");n.textContent=""}
+    catch(x){n.className="errore";n.textContent="Invio non riuscito: controlla la connessione e riprova."}
+    b.disabled=false;return;
+  }
   const fd=new FormData(form);const now=new Date();
   const item={id:Date.now(),tipo:fd.get("tipo"),luogo:fd.get("luogo"),titolo:fd.get("titolo"),data:fd.get("data")||now.toISOString().slice(0,10),ora:fd.get("ora"),testo:fd.get("testo"),
     foto:(fd.get("tipo")==="Galleria"||fd.get("tipo")==="Foglio"||!(form.foto.files[0]&&form.foto.files[0].type.startsWith("image")))?null:await leggiFoto(form.foto.files[0]),
@@ -712,7 +778,7 @@ function isoData(d){
   if(m)return m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");
   m=(d||"").match(/^\d{4}-\d{2}-\d{2}/);return m?m[0]:"";
 }
-function oraBreve(o){const m=(o||"").match(/^(\d{1,2})[:.](\d{2})/);return m?m[1].padStart(2,"0")+":"+m[2]:""}
+function oraBreve(o){const m=(o||"").match(/^(\d{1,2})[:.](\d{2})(?:[:.]\d{2})?\s*([ap]m)?/i);if(!m)return"";let h=+m[1];if(m[3])h=h%12+(/pm/i.test(m[3])?12:0);return String(h).padStart(2,"0")+":"+m[2]}
 function tipoDa(t){t=(t||"").toLowerCase();return t.includes("evento")?"Evento":t.includes("orario")?"Orario":t.includes("foglio")?"Foglio":t.includes("avviso")?"Avviso":""}
 function righeInContenuti(righe){
   const h=(righe[0]||[]).map(x=>x.trim().toLowerCase());
@@ -720,12 +786,22 @@ function righeInContenuti(righe){
   const i={tipo:col("cosa"),luogo:col("per quale"),titolo:col("titolo"),data:col("data"),ora:col("ora"),testo:col("testo")};
   if(i.tipo<0||i.titolo<0||i.testo<0)throw new Error("intestazioni non riconosciute");
   const v=(r,k)=>i[k]<0?"":(r[i[k]]||"").trim();
-  return righe.slice(1).map((r,n)=>({id:n+1,tipo:tipoDa(v(r,"tipo")),luogo:v(r,"luogo")||"Tutta l'Unità Pastorale",titolo:v(r,"titolo"),data:isoData(v(r,"data")),ora:oraBreve(v(r,"ora")),testo:v(r,"testo"),inserito:"",autore:""})).filter(x=>x.tipo&&x.titolo);
+  return righe.slice(1).map((r,n)=>({id:n+1,tipo:tipoDa(v(r,"tipo")),luogo:v(r,"luogo").replace(/’/g,"'")||"Tutta l'Unità Pastorale",titolo:v(r,"titolo"),data:isoData(v(r,"data")),ora:oraBreve(v(r,"ora")),testo:v(r,"testo"),inserito:"",autore:""})).filter(x=>x.tipo&&x.titolo);
 }
 function stato(m){const e=document.getElementById("stato");e.textContent=m;e.classList.toggle("hidden",!m)}
+document.getElementById("btn-mappa").onclick=e=>{
+  const on=document.body.classList.toggle("mappa");e.currentTarget.classList.toggle("on",on);e.currentTarget.setAttribute("aria-pressed",on);
+  if(on&&document.getElementById("v-sito").style.display==="none")vista("sito");
+};
 async function avvio(){
+  anteprima();
+  if(VERO){
+    document.querySelectorAll(".solo-demo").forEach(x=>x.classList.add("hidden"));
+    document.getElementById("modulo-nota").textContent="";
+    document.getElementById("ok-testo").textContent="Un referente lo controlla e lo approva: poi compare sul sito in pochi minuti.";
+  }
   if(MODULO.startsWith("https://")){
-    const b=document.querySelector('.proto [data-vista="vol"]');b.textContent="✍️ Pubblica un contenuto";b.onclick=()=>window.open(MODULO,"_blank","noopener");
+    const b=document.querySelector('.proto [data-vista="vol"]');b.textContent="✍️ Pubblica un contenuto";if(!COLLEGATO)b.onclick=()=>window.open(MODULO,"_blank","noopener");
   }
   if(VERO){
     document.querySelector('.proto [data-vista="foglio"]').remove();
