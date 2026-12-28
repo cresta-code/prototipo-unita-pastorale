@@ -119,6 +119,7 @@
   body.mappa [data-fonte^="📱"]::before{background:var(--verde)}
   @media(max-width:820px){.grid[style]{grid-template-columns:minmax(0,1fr)!important}}
   @media(min-width:860px){.vol .wrap{display:grid;grid-template-columns:minmax(0,430px) 360px;grid-template-rows:auto 1fr;gap:20px 50px}.vol .spiega{max-width:none}.vol .telefono{grid-column:2;grid-row:1/3}.vol .ante{grid-column:1;grid-row:2;max-width:none}}
+  .card,.foglio-testo,table.orari td{overflow-wrap:anywhere}
   .fonti{width:100%;border-collapse:collapse;font-size:15px}
   .fonti th,.fonti td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--bordo)}
   .scorri{overflow-x:auto}
@@ -347,7 +348,7 @@
       <ol>
         <li>Sceglie cosa pubblicare: la scelta decide <b>in quale sezione</b> finisce.</li>
         <li>Sceglie la comunità, scrive titolo e testo. L'anteprima mostra subito il risultato.</li>
-        <li>Preme <b>Invia</b>. Fine: appena un referente approva, compare sul sito.</li>
+        <li>Preme <b>Continua</b>: si apre il Modulo Google già compilato, e con il proprio account preme <b>Invia</b>. Appena un referente approva, compare sul sito.</li>
       </ol>
       <p class="solo-demo"><b>Provate voi!</b> Compilate il modulo qui a fianco e poi tornate su <a href="#" data-vista-link="sito">🌐 Il sito</a>: troverete il vostro avviso evidenziato in verde.</p>
       <p class="meta solo-demo" style="font-size:13px;color:#777">Nel prototipo i dati restano solo su questo computer. Nel sito vero il modulo sarà un Modulo Google della parrocchia.</p>
@@ -405,7 +406,7 @@
         </form>
         <div class="gf-ok hidden" id="ok">
           <h3 style="font-weight:400;font-size:22px;margin:0 0 10px">Pubblica sul sito</h3>
-          <p>✅ Inviato. Grazie!</p>
+          <p><span id="ok-titolo">✅ Inviato. Grazie!</span></p>
           <p style="font-size:14px;color:#5f6368" id="ok-testo">Il contenuto è già visibile sul sito.</p>
           <p><a href="#" data-vista-link="sito">Vai al sito →</a> &nbsp; <a href="#" id="altra">Invia un'altra risposta</a></p>
         </div>
@@ -482,7 +483,7 @@
 </div>
 
 <div class="lightbox" id="lightbox"><img alt=""></div>
-<script src="config.js"></script>
+<script src="config.js?v=3"></script>
 <script>
 const MESI=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
 const GIORNI=["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
@@ -733,6 +734,18 @@ form.addEventListener("reset",()=>setTimeout(()=>{form.data.required=false;antep
 const CAMPI=CFG.CAMPI||{};
 const COLLEGATO=["tipo","luogo","titolo","data","ora","testo"].every(k=>/^\d+$/.test(CAMPI[k]||""))&&/^https:\/\/docs\.google\.com\/forms\/.+\/viewform/.test(MODULO);
 const TIPO_GOOGLE={Orario:"Cambio orario Messa",Foglio:"Foglio settimanale"};
+const RISERVATO=CFG.RISERVATO===true;
+// Modulo Google già compilato: l'invio lo fa il volontario con il proprio account
+function linkCompilato(fd){
+  const p=new URLSearchParams({usp:"pp_url"}),e=k=>"entry."+CAMPI[k];
+  p.set(e("tipo"),TIPO_GOOGLE[fd.get("tipo")]||fd.get("tipo"));p.set(e("luogo"),fd.get("luogo").replace(/'/g,"’"));p.set(e("titolo"),fd.get("titolo"));
+  if(fd.get("data"))p.set(e("data"),fd.get("data"));
+  if(fd.get("ora"))p.set(e("ora"),fd.get("ora"));
+  const base=MODULO.replace(/\?.*$/,"")+"?",testo=fd.get("testo")||"";
+  const senza=base+p;p.set(e("testo"),testo);
+  const lungo=(base+p).length>7000; // oltre questa lunghezza Google rifiuta il link
+  return {url:lungo?senza:base+p,lungo,testo};
+}
 async function inviaAGoogle(fd){
   const p=new URLSearchParams(),e=k=>"entry."+CAMPI[k];
   p.set(e("tipo"),TIPO_GOOGLE[fd.get("tipo")]||fd.get("tipo"));
@@ -744,6 +757,16 @@ async function inviaAGoogle(fd){
 }
 form.onsubmit=async e=>{
   e.preventDefault();
+  if(VERO&&RISERVATO){
+    const l=linkCompilato(new FormData(form));
+    window.open(l.url,"_blank","noopener");
+    let copiato=false;if(l.lungo)try{await navigator.clipboard.writeText(l.testo);copiato=true}catch(x){}
+    document.getElementById("ok-titolo").textContent="👉 Manca un passo";
+    const t=document.getElementById("ok-testo");
+    t.textContent="Nella scheda di Google che si è aperta controlla le risposte e premi Invia."+(l.lungo?" Il testo è molto lungo e non può passare da solo: "+(copiato?"incollalo nel campo Testo, è già copiato.":"copialo dal documento originale e incollalo nel campo Testo."):"")+" Poi un referente lo approva. ";
+    const a=document.createElement("a");a.href=l.url;a.target="_blank";a.rel="noopener";a.textContent="Se la scheda non si è aperta, tocca qui.";t.append(a);
+    form.classList.add("hidden");document.getElementById("ok").classList.remove("hidden");return;
+  }
   if(VERO){
     const b=form.querySelector(".gf-invia"),n=document.getElementById("modulo-nota");
     b.disabled=true;n.className="";n.textContent="Invio in corso…";
@@ -799,6 +822,7 @@ async function avvio(){
     document.querySelectorAll(".solo-demo").forEach(x=>x.classList.add("hidden"));
     document.getElementById("modulo-nota").textContent="";
     document.getElementById("ok-testo").textContent="Un referente lo controlla e lo approva: poi compare sul sito in pochi minuti.";
+    if(RISERVATO)form.querySelector(".gf-invia").textContent="Continua";
   }
   if(MODULO.startsWith("https://")){
     const b=document.querySelector('.proto [data-vista="vol"]');b.textContent="✍️ Pubblica un contenuto";if(!COLLEGATO)b.onclick=()=>window.open(MODULO,"_blank","noopener");
